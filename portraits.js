@@ -192,11 +192,13 @@ function renderPortrait(region,lang){
       panel.append(sectionSources(meta.traditionSources,ui[13]));
     }else if(facet===2){
       if(region.id==='gora'){label(ui[2]);para(ui[19]);return;}
-      const local=montenegrinSayings[region.id]||albanianSayings[region.id];
+      const local=region.proverb||montenegrinSayings[region.id]||albanianSayings[region.id];
       const quote=local?{original:local.original,translation:local.versions[langColumn[lang]-1],sources:[local.source]}:proverbContent(lang);
-      label(local?albaniaUI[lang][7]:chapterProfile?albaniaUI[lang][8]:ui[11]);
+      const generalLabel={da:'Et udbredt albansk ordsprog',sv:'Ett allmänt albanskt ordspråk',en:'A wider Albanian proverb',geg:'Nji fjalë e urtë e përhapun në shqip',tosk:'Një fjalë e urtë e përhapur në shqip'};
+      label(local?.scope==='general'?generalLabel[lang]:local?albaniaUI[lang][7]:chapterProfile?albaniaUI[lang][8]:ui[11]);
       const block=artElement('blockquote',quote.original);block.lang='sq';panel.append(block);
       if(quote.translation!==quote.original)para(quote.translation);
+      if(local?.scope?.[lang])para(local.scope[lang]);
       if(quote.note)para(quote.note);
       panel.append(sectionSources(quote.sources,ui[13]));
     }else if(facet===3){
@@ -204,6 +206,20 @@ function renderPortrait(region,lang){
     }else{
       label(ui[facet]);para((facet===4?meta.dialect:meta.identity)[lang]);
       panel.append(sectionSources(meta.contextSources,ui[13]));
+      if(facet===4&&region.interview){
+        const speech=region.interview, titles={da:'Lokale stemmer på albansk',sv:'Lokala röster på albanska',en:'Local voices in Albanian',geg:'Zana vendore në shqip',tosk:'Zëra vendas në shqip'};
+        label(titles[lang]);para(speech.description[lang]);
+        panel.append(sectionSources([[speech.title,speech.url],speech.source],ui[13]));
+      }
+      if(facet===4&&region.dialectAudio){
+        const recording=region.dialectAudio, mediaLabels=artsLabels[lang];
+        const titles={da:'Makedonsk tale fra Čelopek',sv:'Makedonskt tal från Čelopek',en:'Macedonian speech from Čelopek',geg:'E folmja maqedonase e Çelopekut',tosk:'E folmja maqedonase e Çelopekut'};
+        const row=artElement('div',null,'archiveTrack'),info=artElement('div');
+        info.append(artElement('h4',titles[lang]+' · 3:14'),artElement('p',recording.credit),
+          artLink(mediaLabels[9],recording.source),' · ',artLink(recording.license,recording.licenseUrl));
+        row.append(info,audioPlayer(recording.src,titles[lang],mediaLabels),downloadArchive(recording,lang));
+        panel.append(row);
+      }
     }
   };
   ui.slice(0,6).forEach((name,i)=>{

@@ -6,47 +6,55 @@ const copy = {
   tosk: ['Atlasi kulturor','Rreth atlasit','Një atlas kulturor ndërveprues','Peizazhe','kulturore shqiptare','Nga këngët e kreshnikëve të Rugovës te vallet e Pashkëve në Kalabri. Zbulo vendet ku përcillen rrëfimet, zejet dhe zakonet.','Shfleto hartën','Harta e krahinave','Gjej një krahinë','Kosova','Jashtë Kosovës','Të gjitha','Krahinat','Portret krahine','Tradita','Vlera · interpretimi ynë','Moto · e shkruar për atlasin','Burimet','Rreth hartës dhe teksteve','Çdo pikë shënon një vend që lidhet me traditën e përshkruar. Krahinat kulturore mund të mbivendosen dhe të shtrihen përtej kufijve shtetërorë. Burimet nën çdo portret dokumentojnë traditën. Prej saj kemi interpretuar një vlerë dhe kemi shkruar një moto. Tekstet shqip janë përshtatur në gegërisht dhe toskërisht.','Në krye','Fotografia','Rugovë, Kosovë']
 };
 const find=id=>document.getElementById(id);
-const all=[...kosovoRegions,...albaniaRegions,...montenegroRegions,...outsideRegions];
-const groups=[kosovoRegions,albaniaRegions,montenegroRegions,outsideRegions,all];
-const groupKeys=['kosovo','albania','montenegro','other','all'];
+const all=[...kosovoRegions,...albaniaRegions,...montenegroRegions,...northMacedoniaRegions,...outsideRegions];
+const groups=[kosovoRegions,albaniaRegions,montenegroRegions,northMacedoniaRegions,outsideRegions,all];
+const groupKeys=['kosovo','albania','montenegro','north-macedonia','other','all'];
 const params=new URLSearchParams(location.search);
 let lang=Object.hasOwn(copy,params.get('lang'))?params.get('lang'):'da';
 const requestedRegion=all.find(r=>r.id===params.get('region'));
-let group=groupKeys.indexOf(params.get('country'));
+const requestedCountry=params.get('country');
+const macedoniaAliases=['macedonia','makedonien','nordmakedonien','maqedonia','mk'];
+let group=groupKeys.indexOf(macedoniaAliases.includes(requestedCountry)?'north-macedonia':requestedCountry);
 if(group<0 || (requestedRegion&&!groups[group].includes(requestedRegion))){
   group=requestedRegion?groups.findIndex(items=>items.includes(requestedRegion)):0;
 }
 let region=requestedRegion||groups[group][0];
 const pin='<svg aria-hidden="true" width="17" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></svg>';
-function updateURL(){
+function updateURL(section){
   if(location.protocol==='file:')return;
   const url=new URL(location.href);
   url.searchParams.set('lang',lang);url.searchParams.set('region',region.id);
-  url.searchParams.set('country',groupKeys[group]);history.replaceState(null,'',url);
+  url.searchParams.set('country',groupKeys[group]);
+  if(section)url.hash=section;
+  history.replaceState(null,'',url);
 }
 function groupNames(){
-  return [copy[lang][9],albaniaUI[lang][0],atlasTerms[lang].montenegro,atlasTerms[lang].other,atlasTerms[lang].all];
+  return [copy[lang][9],albaniaUI[lang][0],atlasTerms[lang].montenegro,macedoniaGuide[lang].name,atlasTerms[lang].other,atlasTerms[lang].all];
 }
 function selectRegion(id,read){
   region=all.find(r=>r.id===id)||region;
-  showRegions();updateURL();
+  showRegions();updateURL(read?'story':null);
   if(read){find('story').focus({preventScroll:true});find('story').scrollIntoView({block:'start'});}
 }
 function setGroup(i){
   group=i;find('regionSearch').value='';
   if(!groups[i].includes(region))region=groups[i][0];
-  showRegions();updateURL();
+  showRegions();updateURL('atlas');
 }
 const fold=text=>text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/đ/g,'d').trim();
 const localNames={
   ulqin:'Ulcinj Ulqini',kraja:'Krajina Krajë Ostros Kështenjë',anaemalit:'Anamali Ana e Malit Katërkollë Vladimir Krythë',
-  tuz:'Tuzi Tuz Malësia e Madhe',plav:'Plav Plava Plavë',gusinje:'Gusinje Guci Gucia Vusanje Vuthaj'
+  tuz:'Tuzi Tuz Malësia e Madhe',plav:'Plav Plava Plavë',gusinje:'Gusinje Guci Gucia Vusanje Vuthaj',
+  shkup:'Shkupi Skopje Skoplje Скопје',tetova:'Tetovë Tetova Tetovo Тетово Pollog Polog',
+  gostivar:'Gostivar Gostivari Гостивар Pollog Polog',kercova:'Kërçovë Kërçova Kičevo Кичево',
+  diber:'Dibër Dibra Debar Дебар',struga:'Strugë Struga Струга',pelagonia:'Manastir Manastiri Bitola Битола Pelagonia Pelagonien Пелагонија',
+  kumanova:'Kumanovë Kumanova Kumanovo Куманово Lipkovë Likovë Likova Lipkovo Липково'
 };
 function renderList(){
   const places=groups[group],query=fold(find('regionSearch').value);
   const matches=places.filter(r=>{
     const people=r.people||peopleByRegion[r.id]||[];
-    const names=[r.name,localNames[r.id]||'',...Object.values(r.text).map(t=>t[0]),...people.map(p=>p.name)];
+    const names=[r.name,localNames[r.id]||'',...(r.aliases||[]),...Object.values(r.text).map(t=>t[0]),...people.flatMap(p=>[p.name,...(p.aliases||[])])];
     return names.some(name=>fold(name).includes(query));
   });
   find('regionList').replaceChildren(...matches.map(r=>{
@@ -60,8 +68,8 @@ function renderList(){
 }
 function chapterLinks(){
   const ui=atlasTerms[lang];
-  const names=[ui.jumpKosovo,albaniaUI[lang][10],ui.jump];
-  ['jumpKosovo','jumpAlbania','jumpMontenegro'].forEach((id,i)=>{
+  const names=[ui.jumpKosovo,albaniaUI[lang][10],ui.jump,macedoniaGuide[lang].jump];
+  ['jumpKosovo','jumpAlbania','jumpMontenegro','jumpNorthMacedonia'].forEach((id,i)=>{
     const a=find(id);a.hidden=group===i;a.textContent=names[i];
     a.href='?lang='+lang+'&country='+groupKeys[i]+'#atlas';
     a.onclick=e=>{
@@ -77,6 +85,17 @@ const coastalPhoto={
 };
 let coastImage;
 function renderCover(){
+  const isMacedonia=groupKeys[group]==='north-macedonia';
+  find('alphabetFeature').hidden=!isMacedonia;
+  find('photoPlace').hidden=isMacedonia;
+  if(isMacedonia){
+    renderAlphabet(lang);
+    document.querySelector('.hero').style.removeProperty('--cover');
+    find('credits').replaceChildren(macedoniaGuide[lang].source+' · ',
+      artLink('Linguistics Research Center · University of Texas at Austin','https://lrc.la.utexas.edu/eieol/albol/0f'),' · ',
+      artLink('Gjuhë shqipe · klasa VI','https://www.e-ucebnici.mon.gov.mk/pdf/Alb_jazik_6.pdf#page=62'));
+    return;
+  }
   const coastal=groupKeys[group]==='montenegro';
   if(coastal&&!coastImage){
     coastImage=new Image();
@@ -96,16 +115,25 @@ function renderCover(){
 }
 function showRegions(){
   const labels=copy[lang],albania=albaniaUI[lang],ui=atlasTerms[lang];
-  const chapter=groupKeys[group],isAlbania=chapter==='albania',isMontenegro=chapter==='montenegro';
+  const chapter=groupKeys[group],mk=macedoniaGuide[lang];
+  const chapterText={
+    albania:{eyebrow:albania[3],intro:albania[9],map:albania[2]},
+    montenegro:{eyebrow:ui.chapter,intro:ui.intro,map:ui.map},
+    'north-macedonia':mk
+  }[chapter];
   document.body.dataset.country=chapter;
-  find('overline').textContent=isMontenegro?ui.chapter:isAlbania?albania[3]:labels[2];
-  find('intro').textContent=isMontenegro?ui.intro:isAlbania?albania[9]:labels[5];
-  find('atlasTitle').textContent=isMontenegro?ui.map:isAlbania?albania[2]:labels[8];
+  const title=chapterText?.title||[labels[3],labels[4]];
+  find('headline').replaceChildren(title[0],artElement('em',title[1]));
+  find('overline').textContent=chapterText?.eyebrow||labels[2];
+  find('intro').textContent=chapterText?.intro||labels[5];
+  find('atlasTitle').textContent=chapterText?.map||labels[8];
   find('compareJump').textContent=ui.compare;
   renderCover();chapterLinks();renderList();renderComparison(lang,chapter);
   [...find('filters').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===group)));
   const data=region.text[lang];
   ['storyName','trad','value','motto'].forEach((id,i)=>find(id).textContent=data[i]);
+  find('storyLocalName').hidden=!region.mkName;
+  find('storyLocalName').textContent=region.mkName||'';
   const country=groupNames()[groups.findIndex(items=>items.includes(region))];
   find('storyKicker').textContent=labels[13]+' / '+country;
   find('sourceLinks').replaceChildren(...region.source.map(([title,url])=>artLink(title,url)));
@@ -125,13 +153,12 @@ function render(){
   if(isAlbanian)find('dialect').value=lang;
   const ids=['navAtlas','navMethod','overline',null,null,'intro','cta','atlasLabel','atlasTitle',null,null,null,'indexTitle',null,'tradLabel','valueLabel','mottoLabel','sourceLabel','methodTitle',null,'back',null,'photoPlace'];
   ids.forEach((id,i)=>{if(id)find(id).textContent=t[i]});
-  const em=artElement('em',t[4]);find('headline').replaceChildren(t[3],em);
   const mapLabel={da:'Vis på kortet',sv:'Visa på kartan',en:'Show on map',geg:'Shihe në hartë',tosk:'Shikoje në hartë'};
   const shortcuts=[[mapLabel[lang],'#atlas'],[ui.people,'#people'],[artsLabels[lang][0],'#arts']];
   let storyLinks=find('storyLinks');
   if(!storyLinks){
     storyLinks=artElement('div');storyLinks.id='storyLinks';
-    find('storyName').after(storyLinks);
+    find('storyLocalName').after(storyLinks);
   }
   storyLinks.replaceChildren(...shortcuts.map(([name,anchor])=>{
     const a=artElement('a',name);a.href=anchor;return a;
@@ -151,3 +178,4 @@ find('regionSearch').oninput=renderList;
 find('navMethod').onclick=()=>find('method').open=true;
 find('compareJump').onclick=()=>find('comparison').open=true;
 render();
+if(requestedCountry && requestedCountry!==groupKeys[group])updateURL();
