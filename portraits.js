@@ -1,0 +1,99 @@
+// The Albanian motto and the five parallel topic descriptions come from the November mapping.
+const themes = {
+  drenica: ['Liria mbi të gjitha','Modstandskamp og national identitet','Motstånd och nationell identitet','Resistance and national identity','Qëndresa dhe identiteti kombëtar','Qëndresa dhe identiteti kombëtar'],
+  dukagjin: ['Besa dhe nderi','Oda, kanun og mundtlig fortælling','Oda, kanun och muntligt berättande','The oda, customary law and oral storytelling','Oda, kanuni dhe rrëfimi gojor','Oda, kanuni dhe rrëfimi gojor'],
+  decan: ['Forca e faljes','Forsoning mellem familier i 1990','Försoning mellan familjer 1990','Reconciliation between families in 1990','Pajtimi mes familjeve më 1990','Pajtimi mes familjeve më 1990'],
+  gjakova: ['Mençuri dhe mjeshtëri','Basaren, håndværket og bylivet','Basaren, hantverket och stadslivet','The bazaar, its crafts and urban life','Çarshia, zejet e jeta e qytetit','Çarshia, zejet dhe jeta qytetare'],
+  peja: ['Krenari dhe pavarësi','Håndværk og kulturarv','Hantverk och kulturarv','Crafts and cultural heritage','Zejet e trashëgimia kulturore','Zejet dhe trashëgimia kulturore'],
+  rugova: ['Rrënjë të forta','Bjergliv, folkedragter og lahuta','Bergsliv, folkdräkter och lahuta','Mountain life, traditional dress and the lahuta','Jeta në bjeshkë, veshjet e lahuta','Jeta malore, veshjet dhe lahuta'],
+  llapi: ['Fjala dhe puna','Mundtlig overlevering og landbrug','Muntlig tradition och jordbruk','Oral tradition and farming','Trashëgimia gojore e bujqësia','Trashëgimia gojore dhe bujqësia'],
+  prishtina: ['Dija është fuqi','Studenterbevægelser og intellektuelt liv','Studentrörelser och intellektuellt liv','Student movements and intellectual life','Lëvizjet studentore e jeta intelektuale','Lëvizjet studentore dhe jeta intelektuale'],
+  prizren: ['Unitet në diversitet','Flersprogethed og historisk bykultur','Flerspråkighet och historisk stadskultur','Multilingualism and historic urban culture','Shumëgjuhësia e kultura qytetare','Shumëgjuhësia dhe kultura qytetare'],
+  mitrovica: ['Forca në bashkim','Minearbejde og arbejderfællesskab','Gruvarbete och arbetargemenskap','Mining and workers’ communities','Puna në minierë e bashkësia e punëtorëve','Puna në minierë dhe bashkësia e punëtorëve'],
+  shala: ['Besnikëri ndaj rrënjëve','Bjergliv og bryllupsskikke','Bergsliv och bröllopsseder','Mountain life and wedding customs','Jeta në bjeshkë e doket e dasmës','Jeta malore dhe zakonet e dasmës'],
+  gjilan: ['Respekt dhe harmoni','Lokale og religiøse traditioner','Lokala och religiösa traditioner','Local and religious traditions','Zakonet vendore e fetare','Zakonet vendore dhe fetare'],
+  ferizaj: ['Puna sjell përparim','Handel og byudvikling','Handel och stadsutveckling','Trade and urban growth','Tregtia e zhvillimi i qytetit','Tregtia dhe zhvillimi i qytetit'],
+  karadak: ['Qëndresë dhe krenari','Bjergkultur og historisk modstand','Bergskultur och historiskt motstånd','Mountain culture and historical resistance','Kultura e maleve dhe qëndresa në histori','Kultura malore dhe qëndresa historike'],
+  gora: ['Tradita na bashkon','Goranske bryllupper og familiebånd på tværs af grænser','Goranska bröllop och familjeband över gränser','Gorani weddings and cross-border family ties','Dasmat gorane e lidhjet familjare përtej kufijve','Dasmat gorane dhe lidhjet familjare përtej kufijve']
+};
+const portraitUI = {
+  da: ['Værdier','Traditioner','Ordsprog','Historie','Dialekt','Kulturel identitet','Foreslået motto på albansk','Novemberkortlægningen · 8. og 19. november 2026','Kortlægningen forbinder disse værdier med stedet. Der findes her ingen sammenlignende måling af, hvad beboerne selv vægter.','Tema i kortlægningen','Kildebelagt kulturhistorie','Et ordsprog om albansk gæstfrihed','Forbindelsen til stedet','Kilder','Sammenlign de 15 steder','Sted','Albanske værdibegreber','Tabellen gengiver novemberkortlægningens forslag. Et motto er en redaktionel formulering. Værdierne udtrykker en fortolkning af stedets omdømme.','Det albanske motto er skrevet til kortet. Goras goranske sprog og identitet beskrives under Dialekt og Kulturel identitet.','Gora har sin egen goranske fortælletradition. Kortlægningen indeholder endnu ingen kildebelagte lokale ordsprog.','Gå til regionsportrættet','Praksis og overlevering','Den tidligere læsning af traditionen','Forslag fra novemberkortlægningen'],
+  sv: ['Värden','Traditioner','Ordspråk','Historia','Dialekt','Kulturell identitet','Föreslaget motto på albanska','Kartläggningen · 8 och 19 november 2026','Kartläggningen knyter dessa värden till platsen. Här finns ingen jämförande undersökning av vad invånarna själva värdesätter.','Tema i kartläggningen','Källbelagd kulturhistoria','Ett ordspråk om albansk gästfrihet','Anknytningen till platsen','Källor','Jämför de 15 platserna','Plats','Albanska värdebegrepp','Tabellen återger kartläggningens förslag. Varje motto är redaktionellt formulerat. Värdena uttrycker en tolkning av platsens rykte.','Det albanska mottot skrevs för kartan. Goras goranska språk och identitet beskrivs under Dialekt och Kulturell identitet.','Gora har sin egen goranska berättartradition. Kartläggningen innehåller ännu inga källbelagda lokala ordspråk.','Öppna platsporträttet','Bruk och tradition','Den tidigare tolkningen av traditionen','Förslag från kartläggningen i november'],
+  en: ['Values','Traditions','Proverbs','History','Dialect','Cultural identity','Proposed motto in Albanian','Mapping of 8 and 19 November 2026','The mapping associates these values with the place. No comparative survey here establishes what residents themselves value.','Theme in the mapping','Documented cultural history','A proverb about Albanian hospitality','Connection to place','Sources','Compare the 15 places','Place','Albanian value terms','The table presents the November mapping. Each motto was written for the atlas. The values express an interpretation of the place’s reputation.','The Albanian motto was written for this map. The Dialect and Cultural identity sections describe the Gorani language and identity in Gora.','Gora has its own Gorani storytelling tradition. The mapping has yet to document a local proverb.','Open the place portrait','Practice and transmission','Earlier interpretation of the tradition','Proposed in the November mapping'],
+  geg: ['Vlerat','Traditat','Fjalët e urta','Historia','Dialekti','Identiteti kulturor','Moto e propozueme në shqip','Hartëzimi i 8 e 19 nandorit 2026','Hartëzimi i lidh këto vlera me vendin. Këtu s’ka ndonji studim krahasues për atë që çmojnë vetë banorët.','Tema e hartëzimit','Histori kulturore e dokumentueme','Nji fjalë e urtë për mikpritjen shqiptare','Lidhja me vendin','Burimet','Krahasoji 15 vendet','Vendi','Vlerat në shqip','Tabela paraqet propozimet e nandorit. Çdo moto asht shkrue për atlasin. Vlerat janë nji lexim i namit të vendit.','Motoja shqip asht shkrue për hartën. Te Dialekti e Identiteti kulturor përshkruhen e folmja dhe identiteti goran në Gorë.','Gora ka traditën e vet të rrëfimit goran. Hartëzimi ende s’ka dokumentue ndonji fjalë të urtë vendore.','Hape portretin e vendit','Zakonet dhe trashëgimia','Leximi i mëparshëm i traditës','Propozim prej hartëzimit të nandorit'],
+  tosk: ['Vlerat','Traditat','Fjalët e urta','Historia','Dialekti','Identiteti kulturor','Moto e propozuar në shqip','Hartëzimi i 8 dhe 19 nëntorit 2026','Hartëzimi i lidh këto vlera me vendin. Këtu nuk ka një studim krahasues për atë që vlerësojnë vetë banorët.','Tema e hartëzimit','Histori kulturore e dokumentuar','Një fjalë e urtë për mikpritjen shqiptare','Lidhja me vendin','Burimet','Krahaso 15 vendet','Vendi','Konceptet e vlerave në shqip','Tabela paraqet propozimet e nëntorit. Çdo moto është shkruar për atlasin. Vlerat janë një interpretim i reputacionit të vendit.','Motoja shqip u shkrua për hartën. Te Dialekti dhe Identiteti kulturor përshkruhen e folmja dhe identiteti goran në Gorë.','Gora ka traditën e vet gorane të rrëfimit. Hartëzimi ende nuk ka dokumentuar ndonjë fjalë të urtë vendore.','Hap portretin e vendit','Zakonet dhe trashëgimia','Leximi i mëparshëm i traditës','Propozim nga hartëzimi i nëntorit']
+};
+const langColumn={da:1,sv:2,en:3,geg:4,tosk:5};
+let facet=3;
+function sectionSources(items, label) {
+  const box=artElement('div',null,'sources');
+  if(!items?.length)return box;
+  box.append(artElement('strong',label),...items.map(([name,url])=>artLink(name,url)));
+  return box;
+}
+function mottoLine(region,lang){
+  const block=artElement('div',null,'proposal');
+  const original=themes[region.id][0];
+  const translation=region.text[lang][3];
+  block.append(artElement('span',portraitUI[lang][6],'sectionLabel'));
+  const quote=artElement('blockquote',original);quote.lang='sq';block.append(quote);
+  if(translation.toLocaleLowerCase()!==original.toLocaleLowerCase())block.append(artElement('p',translation));
+  return block;
+}
+function renderPortrait(region,lang){
+  const host=find('facets'), meta=novemberNotes[region.id], ui=portraitUI[lang];
+  host.hidden=!meta;
+  find('legacyStory').hidden=!!meta;
+  find('legacySources').hidden=!!meta;
+  if(!meta){host.replaceChildren();return;}
+  const data=region.text[lang];
+  const intro=artElement('div',null,'portraitLead');
+  const reading=artElement('div');
+  reading.append(artElement('span',ui[23],'sectionLabel'),artElement('p',data[2],'reputation'));
+  if(region.id==='gora')reading.append(artElement('small',ui[18]));
+  intro.append(reading,mottoLine(region,lang));
+  const nav=artElement('div',null,'facetNav'), panel=artElement('section',null,'facetPanel');
+  const paint=()=>{
+    [...nav.children].forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===facet)));
+    panel.replaceChildren();
+    const para=(text)=>panel.append(artElement('p',text));
+    const label=(text)=>panel.append(artElement('h3',text));
+    if(facet===0){
+      label(data[2]);para(ui[8]);
+      if(meta.earlier)para(ui[22]+' · '+meta.earlier[lang]);
+    }else if(facet===1){
+      label(themes[region.id][langColumn[lang]]);para(meta.traditions[lang]);
+      panel.append(sectionSources(meta.traditionSources,ui[13]));
+    }else if(facet===2){
+      if(region.id==='gora'){label(ui[2]);para(ui[19]);return;}
+      const quote=proverbContent(lang);label(ui[11]);const block=artElement('blockquote',quote.original);block.lang='sq';panel.append(block);
+      para(quote.translation);para(quote.note);panel.append(sectionSources(quote.sources,ui[13]));
+    }else if(facet===3){
+      label(ui[10]);para(data[1]);panel.append(sectionSources(region.source,ui[13]));
+    }else{
+      label(ui[facet]);para((facet===4?meta.dialect:meta.identity)[lang]);
+      panel.append(sectionSources(meta.contextSources,ui[13]));
+    }
+  };
+  ui.slice(0,6).forEach((name,i)=>{
+    const b=artElement('button',name);b.type='button';b.onclick=()=>{facet=i;paint()};nav.append(b);
+  });
+  paint();host.replaceChildren(intro,nav,panel);
+}
+function renderComparison(lang){
+  const ui=portraitUI[lang],table=artElement('table'),head=table.createTHead().insertRow();
+  for(const name of [ui[15],ui[0],ui[9],ui[6]]){
+    const h=artElement('th',name);h.scope='col';head.append(h);
+  }
+  const body=table.createTBody();
+  Object.keys(themes).forEach(id=>{
+    const r=all.find(item=>item.id===id),data=r.text[lang],row=body.insertRow(),cell=row.insertCell();
+    const link=artElement('a',data[0]);link.href='?lang='+lang+'&region='+id+'#story';
+    link.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();group=0;selectRegion(id,true)};
+    cell.append(link);row.insertCell().textContent=data[2];row.insertCell().textContent=themes[id][langColumn[lang]];
+    const motto=row.insertCell(),original=artElement('span',themes[id][0]);original.lang='sq';motto.append(original);
+    if(data[3].toLocaleLowerCase()!==original.textContent.toLocaleLowerCase())motto.append(artElement('small',data[3]));
+  });
+  find('comparisonSource').textContent=ui[7];find('comparisonSummary').textContent=ui[14];find('comparisonNote').textContent=ui[17];
+  find('comparisonTable').replaceChildren(table);find('navValues').textContent=ui[16];
+}

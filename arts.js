@@ -393,6 +393,359 @@ const regionalArts = {
         "tosk": "Për të krijuar Horën, fshatin arbëresh të romanit, Abate u mbështet te Karfici, vendlindja e tij në Kalabri."
       }
     ]
+  },
+  "decan": {
+    "music": [
+      "Mhill & Bashkim Krasniqi · Këngë për pajtimin e gjaqeve",
+      "https://www.youtube.com/watch?v=JmJ2bHhpxD4",
+      {
+        "da": "En senere sang om forsoning med tekst og musik af Marash Krasniqi.",
+        "sv": "En senare sång om försoning med text och musik av Marash Krasniqi.",
+        "en": "A later song about reconciliation, with words and music by Marash Krasniqi.",
+        "geg": "Nji kangë e ma vonshme për pajtimin, me tekst e muzikë të Marash Krasniqit.",
+        "tosk": "Një këngë e mëvonshme për pajtimin, me tekst dhe muzikë të Marash Krasniqit."
+      }
+    ],
+    "poem": [
+      "Jusuf Gërvalla · Libri i shenjtë",
+      "https://letersishqip.com/jusuf-gervalla/krijime-letrare/libri-i-shenjte",
+      {
+        "da": "Gërvalla kom fra landsbyen Dubovik i Deçan. Læs digtet på albansk.",
+        "sv": "Gërvalla kom från byn Dubovik i Deçan. Läs dikten på albanska.",
+        "en": "Gërvalla came from the village of Dubovik in Deçan. Read the poem in Albanian.",
+        "geg": "Gërvalla ishte prej Dubovikut të Deçanit. Lexoje poezinë në shqip.",
+        "tosk": "Gërvalla ishte nga Duboviku i Deçanit. Lexo poezinë në shqip."
+      },
+      "https://www.albanianheritage.al/en/1970/01/01/jusuf-gervalla-2/"
+    ],
+    "book": [
+      "The Reconciliation of Blood Feuds Campaign 1990–1991",
+      "https://oralhistorykosovo.org/new-publication-the-reconciliation-of-blood-feuds-campaign-1990-1991/",
+      {
+        "da": "Oral History Kosovos udgivelse følger bevægelsen, der begyndte i Lumbardh.",
+        "sv": "Oral History Kosovos publikation följer rörelsen som började i Lumbardh.",
+        "en": "This Oral History Kosovo publication follows the movement that began in Lumbardh.",
+        "geg": "Botimi i Oral History Kosovo ndjek lëvizjen që nisi në Lumbardh.",
+        "tosk": "Botimi i Oral History Kosovo ndjek lëvizjen që filloi në Lumbardh."
+      }
+    ]
+  },
+  "gjakova": {
+    "music": [
+      "Ismet Peja · Robi plaket kur don vet",
+      "https://www.youtube.com/watch?v=AQWd4528FnA",
+      {
+        "da": "Hør en af fortolkerne af Gjakovas bysang.",
+        "sv": "Hör en av uttolkarna av Gjakovas stadssånger.",
+        "en": "Listen to a performer of Gjakova’s urban song tradition.",
+        "geg": "Ndëgjoje njanin prej këngëtarëve të kangës qytetare gjakovare.",
+        "tosk": "Dëgjo një nga këngëtarët e këngës qytetare gjakovare."
+      }
+    ],
+    "poem": [
+      "Ali Podrimja · Merreni këtë guri",
+      "https://albanianhistory.org/albanianliterature/authors_modern2/podrimja_poetry.html",
+      {
+        "da": "Digteren blev født i Gjakova. Robert Elsie oversatte digtet fra samlingen Credo.",
+        "sv": "Poeten föddes i Gjakova. Robert Elsie översatte dikten ur samlingen Credo.",
+        "en": "The poet was born in Gjakova. Robert Elsie translated the poem from the collection Credo.",
+        "geg": "Poeti lindi në Gjakovë. Robert Elsie e përktheu këtë poezi prej vëllimit Credo.",
+        "tosk": "Poeti lindi në Gjakovë. Robert Elsie e përktheu këtë poezi nga vëllimi Credo."
+      },
+      "https://albanianhistory.org/albanianliterature/authors_modern2/podrimja.html"
+    ],
+    "book": [
+      "Ali Podrimja · Thirrje",
+      "https://literaturfestival.com/en/authors/ali-podrimja/",
+      {
+        "da": "Podrimja udgav sin første digtsamling i 1961, mens han gik i skole i Gjakova. Linket fører til en forfatterbiografi.",
+        "sv": "Podrimja gav ut sin första diktsamling 1961 medan han gick i skolan i Gjakova. Länken går till en författarbiografi.",
+        "en": "Podrimja published his first collection in 1961 while still at school in Gjakova. The link opens an author biography.",
+        "geg": "Podrimja e botoi përmbledhjen e parë më 1961, kur ishte ende nxanës në Gjakovë. Lidhja çon te biografia.",
+        "tosk": "Podrimja e botoi përmbledhjen e parë më 1961, kur ishte ende nxënës në Gjakovë. Lidhja të çon te biografia."
+      }
+    ]
+  },
+  "peja": {
+    "music": [
+      "Ramadan Krasniqi (Dani) · Peja ime",
+      "https://www.youtube.com/watch?v=37O0oTofgWs",
+      {
+        "da": "Titlen betyder »Mit Peja«. Dani synger om byen.",
+        "sv": "Titeln betyder ”Mitt Peja”. Dani sjunger om staden.",
+        "en": "The title means ‘My Peja’. Dani sings about the city.",
+        "geg": "Dani i këndon qytetit në kangën «Peja ime».",
+        "tosk": "Dani i këndon qytetit në këngën «Peja ime»."
+      }
+    ],
+    "poem": [
+      "Timo Flloko · Peja",
+      "https://exlibris.al/timo-flloko-tri-poezi-per-tri-qytete-ku-kam-jetuar/",
+      {
+        "da": "Flloko tilegner digtet sin fødeby. I indledningen mindes han sine første otte år ved Bistrica.",
+        "sv": "Flloko tillägnar dikten sin födelsestad. I inledningen minns han sina första åtta år vid Bistrica.",
+        "en": "Flloko dedicates this poem to his birthplace. In the introduction he recalls his first eight years by the Bistrica.",
+        "geg": "Flloko ia kushton poezinë vendlindjes. Në hyrje kujton tetë vjetët e parë pranë Bistricës.",
+        "tosk": "Flloko ia kushton poezinë vendlindjes. Në hyrje kujton tetë vitet e para pranë Bistricës."
+      }
+    ],
+    "book": [
+      "Binak Kelmendi · Portat e Pejës",
+      "https://pen-kosovacenter.org/binak-kelmendi-pg/",
+      {
+        "da": "Titlen betyder »Pejas porte«. PEN Kosova opfører romanen i sin bibliografi for forfatteren fra Llabjan ved Peja.",
+        "sv": "Titeln betyder ”Pejas portar”. PEN Kosova listar romanen i sin bibliografi över författaren från Llabjan vid Peja.",
+        "en": "The title means ‘The gates of Peja’. PEN Kosova lists the novel in its bibliography of this writer from nearby Llabjan.",
+        "geg": "Romani figuron në bibliografinë që PEN Kosova ia kushton shkrimtarit prej Llabjanit të Pejës.",
+        "tosk": "Romani figuron në bibliografinë që PEN Kosova i kushton shkrimtarit nga Llabjani i Pejës."
+      }
+    ]
+  },
+  "llapi": {
+    "music": [
+      "Enver Batllava & Naim Shahiqi · Llap e Gollak",
+      "https://www.youtube.com/watch?v=FyY8Zu0TFow",
+      {
+        "da": "Duettens titel nævner de to egne Llap og Gollak.",
+        "sv": "Duettens titel nämner de två bygderna Llap och Gollak.",
+        "en": "The duet’s title names the two regions of Llap and Gollak.",
+        "geg": "Titulli i kangës përmend dy krahina, Llapin e Gollakun.",
+        "tosk": "Titulli i këngës përmend dy krahina, Llapin dhe Gollakun."
+      }
+    ],
+    "poem": [
+      "Shefqet Dibrani · Podujeva sot",
+      "https://fjala.info/shefqet-dibrani-podujeva-sot/",
+      {
+        "da": "Dibrani vender i digtet tilbage til Podujevas gader og sine ungdomsminder.",
+        "sv": "I dikten återvänder Dibrani till Podujevas gator och sina ungdomsminnen.",
+        "en": "Dibrani revisits the streets of Podujeva and memories of his youth.",
+        "geg": "Dibrani u kthehet rrugëve të Podujevës e kujtimeve të rinisë.",
+        "tosk": "Dibrani u kthehet rrugëve të Podujevës dhe kujtimeve të rinisë."
+      }
+    ],
+    "book": [
+      "Rrahman Dedaj · Poezi",
+      "https://books.google.com/books/about/Poezi.html?id=00xLAAAAMAAJ",
+      {
+        "da": "En katalogpost for digtsamlingen. Dedaj blev født i egnen ved Podujeva.",
+        "sv": "En katalogpost för diktsamlingen. Dedaj föddes i trakten av Podujeva.",
+        "en": "A catalogue entry for this collection by Dedaj, who was born near Podujeva.",
+        "geg": "Përmbledhje e Rrahman Dedajt, i lindun në rrethin e Podujevës. Lidhja çon te skeda e librit.",
+        "tosk": "Përmbledhje e Rrahman Dedajt, i lindur pranë Podujevës. Lidhja të çon te skeda e librit."
+      },
+      "https://www.exiledwriters.co.uk/magazines/em8.pdf#page=33"
+    ]
+  },
+  "prishtina": {
+    "music": [
+      "Yllka Kuqi · Pranvera në Prishtinë",
+      "https://www.youtube.com/watch?v=IITNSal1j50",
+      {
+        "da": "Hør den officielle lydudgivelse. Titlen betyder »Forår i Prishtina«.",
+        "sv": "Lyssna på den officiella inspelningen. Titeln betyder ”Vår i Prishtina”.",
+        "en": "Hear the official audio release. The title means ‘Spring in Prishtina’.",
+        "geg": "Ndëgjoje incizimin zyrtar të kangës për pranverën në Prishtinë.",
+        "tosk": "Dëgjo regjistrimin zyrtar të këngës për pranverën në Prishtinë."
+      }
+    ],
+    "poem": [
+      "Skënder Karaçica · Prishtina dhe Ali Podrimja",
+      "https://jehonashqiptare.al/fjala/prishtina-dhe-ali-podrimja/",
+      {
+        "da": "Digtet mindes Podrimja på en plads i Prishtina og ved byens teater.",
+        "sv": "Dikten minns Podrimja på ett torg i Prishtina och vid stadens teater.",
+        "en": "The poem remembers Podrimja on a Prishtina square and by the city’s theatre.",
+        "geg": "Poezia e kujton Podrimjen në shesh të Prishtinës e te shkallët e teatrit.",
+        "tosk": "Poezia e kujton Podrimjen në një shesh të Prishtinës dhe te shkallët e teatrit."
+      }
+    ],
+    "book": [
+      "Adem Demaçi · Gjarpijtë e gjakut",
+      "https://www.albanianheritage.al/en/2023/10/10/adem-demaci/",
+      {
+        "da": "Demaçi blev født i Prishtina. Hans roman fra 1958 behandler blodhævn. Linket fører til en forfatterbiografi.",
+        "sv": "Demaçi föddes i Prishtina. Hans roman från 1958 tar upp blodshämnd. Länken går till en författarbiografi.",
+        "en": "Demaçi was born in Prishtina. His 1958 novel explores blood feuds. The link opens an author biography.",
+        "geg": "Demaçi lindi në Prishtinë. Romani i tij i vitit 1958 trajton gjakmarrjen. Lidhja çon te biografia.",
+        "tosk": "Demaçi lindi në Prishtinë. Romani i tij i vitit 1958 trajton gjakmarrjen. Lidhja të çon te biografia."
+      }
+    ]
+  },
+  "prizren": {
+    "music": [
+      "Aurela Gaçe · O Zambaku i Prizrenit",
+      "https://www.youtube.com/watch?v=fHlYLqIlUDc",
+      {
+        "da": "Aurela Gaçe synger om Prizrens lilje i en hyldest til Nexhmije Pagarusha.",
+        "sv": "Aurela Gaçe sjunger om Prizrens lilja i en hyllning till Nexhmije Pagarusha.",
+        "en": "Gaçe sings of the lily of Prizren in a tribute to Nexhmije Pagarusha.",
+        "geg": "Gaçe i këndon zambakut të Prizrenit në nji homazh për Nexhmije Pagarushën.",
+        "tosk": "Gaçe i këndon zambakut të Prizrenit në një homazh për Nexhmije Pagarushën."
+      }
+    ],
+    "poem": [
+      "Sabri Hamiti · Prizreni",
+      "https://telegrafi.com/amp/prizreni-2673120933",
+      {
+        "da": "Hamitis portræt af byen kan læses på albansk.",
+        "sv": "Hamitis porträtt av staden kan läsas på albanska.",
+        "en": "Read Hamiti’s portrait of the city in Albanian.",
+        "geg": "Lexoje në shqip portretin që Hamiti i ban qytetit.",
+        "tosk": "Lexo në shqip portretin që Hamiti i bën qytetit."
+      }
+    ],
+    "book": [
+      "Ethem Baymak · Sevişmenin Tam Zamanı",
+      "https://www.ethembaymak.com/reviews.html",
+      {
+        "da": "En tyrkisksproget digtsamling af en digter født i Prizren. Linket fører til en omtale af forfatterskabet.",
+        "sv": "En turkspråkig diktsamling av en poet född i Prizren. Länken går till en presentation av författarskapet.",
+        "en": "A Turkish-language poetry collection by a writer born in Prizren. The link discusses his work.",
+        "geg": "Nji përmbledhje poezish turqisht prej nji poeti të lindun në Prizren. Lidhja çon te shkrimi për veprën e tij.",
+        "tosk": "Një përmbledhje poezish turqisht nga një poet i lindur në Prizren. Lidhja çon te shkrimi për veprën e tij."
+      }
+    ]
+  },
+  "mitrovica": {
+    "music": [
+      "Minatori · Baba im",
+      "https://www.youtube.com/watch?v=BZQ0VsSpy8o",
+      {
+        "da": "Reporting House bruger sangen til at belyse tabet af minearbejdernes arbejdsliv.",
+        "sv": "Reporting House använder sången för att belysa förlusten av gruvarbetarnas arbetsliv.",
+        "en": "Reporting House pairs the song with its account of the loss of miners’ working lives.",
+        "geg": "Reporting House e lidh kangën me humbjen e jetës së punës në minierë.",
+        "tosk": "Reporting House e lidh këngën me humbjen e jetës së punës në minierë."
+      }
+    ],
+    "poem": [
+      "Arif Ejupi · Ne dhe Ata",
+      "https://www.drini.us/ne-dhe-ata-poeme-liriko-epike-e-arif-ejupit-kushtuar-minatoreve-te-trepces/",
+      {
+        "da": "Ejupi dedikerer dette lyrisk-episke digt til Trepças minearbejdere.",
+        "sv": "Ejupi tillägnar denna lyrisk-episka dikt gruvarbetarna i Trepça.",
+        "en": "Ejupi dedicates this lyric-epic poem to the miners of Trepça.",
+        "geg": "Ejupi ua kushton këtë poemë liriko-epike minatorëve të Trepçës.",
+        "tosk": "Ejupi ua kushton këtë poemë liriko-epike minatorëve të Trepçës."
+      }
+    ],
+    "book": [
+      "Anna Di Lellio · Jugosllavia u shemb në Trepçë",
+      "https://oralhistorykosovo.org/sq/publikimi-i-ri-jugosllavia-u-shemb-ne-trepce/",
+      {
+        "da": "Di Lellios bog følger strejken i 1989 og dens politiske efterspil. Udgiveren giver adgang til den albanske udgave.",
+        "sv": "Di Lellios bok följer strejken 1989 och dess politiska efterspel. Utgivaren ger tillgång till den albanska utgåvan.",
+        "en": "Di Lellio follows the 1989 strike and its political aftermath. The publisher links to the Albanian edition.",
+        "geg": "Di Lellio ndjek grevën e vitit 1989 dhe pasojat e saj politike. Botuesi jep lidhjen për botimin shqip.",
+        "tosk": "Di Lellio ndjek grevën e vitit 1989 dhe pasojat e saj politike. Botuesi jep lidhjen për botimin shqip."
+      }
+    ]
+  },
+  "gjilan": {
+    "music": [
+      "Remzi Leka & Ansambli Gjilani · Vallja e Gjilanit",
+      "https://www.youtube.com/watch?v=Z5m54LYNHzw",
+      {
+        "da": "Ensemblet Gjilani opfører Gjilans dans med Remzi Leka på Top Channel.",
+        "sv": "Ensemblen Gjilani framför Gjilans dans med Remzi Leka på Top Channel.",
+        "en": "Ensemble Gjilani performs the dance of Gjilan with Remzi Leka on Top Channel.",
+        "geg": "Ansambli Gjilani paraqet vallen e Gjilanit me Remzi Lekën në Top Channel.",
+        "tosk": "Ansambli Gjilani paraqet vallen e Gjilanit me Remzi Lekën në Top Channel."
+      }
+    ],
+    "poem": [
+      "Avdush Canaj · Qyteti im",
+      "https://rajonipress.com/qyteti-im-4/",
+      {
+        "da": "Canaj skriver om Gjilan som sin egen by. Læs digtet på albansk.",
+        "sv": "Canaj skriver om Gjilan som sin egen stad. Läs dikten på albanska.",
+        "en": "Canaj writes about Gjilan as his own city. Read the poem in Albanian.",
+        "geg": "Canaj shkruen për Gjilanin si qytetin e vet. Poezia lexohet në shqip.",
+        "tosk": "Canaj shkruan për Gjilanin si qytetin e tij. Poezia lexohet në shqip."
+      }
+    ],
+    "book": [
+      "Sabit Rrustemi (red.) · Parnasi me aromë Gjilani",
+      "https://rajonipress.com/vlera-artistike-me-arome-gjilani/",
+      {
+        "da": "En antologi med især digtere fra Gjilan. Kritikeren Bilall Maliqi introducerer udvalget.",
+        "sv": "En antologi med främst poeter från Gjilan. Kritikern Bilall Maliqi presenterar urvalet.",
+        "en": "An anthology mostly featuring Gjilan poets. Critic Bilall Maliqi introduces the selection.",
+        "geg": "Nji antologji kryesisht me poetë të Gjilanit. Kritiku Bilall Maliqi paraqet përzgjedhjen.",
+        "tosk": "Një antologji kryesisht me poetë të Gjilanit. Kritiku Bilall Maliqi paraqet përzgjedhjen."
+      }
+    ]
+  },
+  "ferizaj": {
+    "music": [
+      "Amar Shabani · Ferizaj, qyteti im!",
+      "https://www.youtube.com/watch?v=gLA3k2ysva4",
+      {
+        "da": "Shabani henvender sig til Ferizaj som »min by« i denne optagelse.",
+        "sv": "Shabani vänder sig till Ferizaj som »min stad« i denna inspelning.",
+        "en": "Shabani addresses Ferizaj as “my city” in this recording.",
+        "geg": "Në këtë incizim, Shabani i drejtohet Ferizajt si «qyteti im».",
+        "tosk": "Në këtë regjistrim, Shabani i drejtohet Ferizajt si «qyteti im»."
+      }
+    ],
+    "poem": [
+      "Xhevrije Kurteshi Nimani · Unë dhe qyteti im",
+      "https://ferizajpress.com/une-dhe-qyteti-im/",
+      {
+        "da": "I digtet vokser fortælleren og den unge by op sammen. Digteren tilegner det Ferizaj.",
+        "sv": "I dikten växer berättaren och den unga staden upp tillsammans. Poeten tillägnar den Ferizaj.",
+        "en": "The speaker and the young city grow up together in this poem dedicated to Ferizaj.",
+        "geg": "Në këtë poezi kushtue Ferizajt, rrëfimtarja e qyteti rriten bashkë.",
+        "tosk": "Në këtë poezi kushtuar Ferizajt, rrëfimtarja dhe qyteti rriten bashkë."
+      }
+    ],
+    "book": [
+      "Sivera Hasani · Kur kalon treni",
+      "https://ferizajpress.com/autorja-sivera-hasani-sjell-romanin-kur-kalon-treni/",
+      {
+        "da": "Ferizajs litteraturklub De Rada præsenterede romanen på byens kunstgalleri. Kommunen støttede udgivelsen.",
+        "sv": "Ferizajs litteraturklubb De Rada presenterade romanen på stadens konstgalleri. Kommunen stödde utgivningen.",
+        "en": "Ferizaj’s De Rada literary club launched this novel at the city art gallery. The municipality supported its publication.",
+        "geg": "Klubi letrar De Rada e paraqiti romanin në Galerinë e Arteve në Ferizaj. Botimin e përkrahu komuna.",
+        "tosk": "Klubi letrar De Rada e paraqiti romanin në Galerinë e Arteve në Ferizaj. Botimin e mbështeti komuna."
+      }
+    ]
+  },
+  "gora": {
+    "music": [
+      "Brđanke · Vo nase selo malovo",
+      "https://www.youtube.com/watch?v=p7XCpomIWEk",
+      {
+        "da": "Brđankes optagelse præsenterer sangen som en sang fra Gora i Kosovo.",
+        "sv": "Brđankes inspelning presenterar sången som en sång från Gora i Kosovo.",
+        "en": "Brđanke’s recording identifies the piece as a song from Gora in Kosovo.",
+        "geg": "Incizimi i grupit Brđanke e paraqet si kangë prej Gorës së Kosovës.",
+        "tosk": "Regjistrimi i grupit Brđanke e paraqet si këngë nga Gora e Kosovës."
+      }
+    ],
+    "poem": [
+      "Nazif Dokle · Goro mua…",
+      "https://biznisinfo.online/wp-content/uploads/2021/10/ANTOLOGIJA-POEZIJE-GORE.pdf#page=38",
+      {
+        "da": "På goransk taler digteren til Gora, der forynges, mens han selv ældes. Læs teksten i den regionale antologi.",
+        "sv": "På goranska talar poeten till Gora som föryngras medan han själv åldras. Läs dikten i den regionala antologin.",
+        "en": "Writing in Gorani, the poet addresses a Gora that grows young again as he ages. Read the text in the regional anthology.",
+        "geg": "Poeti i flet gorançe Gorës, që rinohet teksa ai plaket. Teksti gjendet në antologjinë e krahinës.",
+        "tosk": "Poeti i flet në gjuhën gorane Gorës, që rinohet ndërsa ai plaket. Teksti gjendet në antologjinë e krahinës."
+      }
+    ],
+    "book": [
+      "Namik Dokle · Vajzat e mjegullës",
+      "https://www.balkanweb.com/en/botohet-ne-gjuhen-angleze-romani-vajzat-e-mjegulles-i-shkrimtarit-namik-dokle/",
+      {
+        "da": "Romanens landsby Bukojna ligger i den albanske del af Gora. Linket omtaler den engelske udgave.",
+        "sv": "Romanens by Bukojna ligger i den albanska delen av Gora. Länken presenterar den engelska utgåvan.",
+        "en": "The novel is set in Bukojna, a village in the Albanian part of Gora. The link introduces the English edition.",
+        "geg": "Ngjarjet e romanit zhvillohen në Bukojnën letrare, në pjesën e Gorës që gjendet në Shqipni. Lidhja paraqet botimin anglisht.",
+        "tosk": "Ngjarjet e romanit zhvillohen në Bukojnën letrare, në pjesën e Gorës që ndodhet në Shqipëri. Lidhja paraqet botimin anglisht."
+      }
+    ]
   }
 };
 const regionalAudio = [
