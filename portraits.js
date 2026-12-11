@@ -33,7 +33,7 @@ function sectionSources(items, label) {
 }
 function mottoLine(region,lang){
   const block=artElement('div',null,'proposal');
-  const original=themes[region.id][0];
+  const original=region.originalMotto || themes[region.id][0];
   const translation=region.text[lang][3];
   block.append(artElement('span',portraitUI[lang][6],'sectionLabel'));
   const quote=artElement('blockquote',original);quote.lang='sq';block.append(quote);
@@ -41,7 +41,8 @@ function mottoLine(region,lang){
   return block;
 }
 function renderPortrait(region,lang){
-  const host=find('facets'), meta=novemberNotes[region.id], ui=portraitUI[lang];
+  const albanian=!!region.originalMotto;
+  const host=find('facets'), meta=albanian?region:novemberNotes[region.id], ui=portraitUI[lang];
   host.hidden=!meta;
   find('legacyStory').hidden=!!meta;
   find('legacySources').hidden=!!meta;
@@ -49,7 +50,7 @@ function renderPortrait(region,lang){
   const data=region.text[lang];
   const intro=artElement('div',null,'portraitLead');
   const reading=artElement('div');
-  reading.append(artElement('span',ui[23],'sectionLabel'),artElement('p',data[2],'reputation'));
+  reading.append(artElement('span',albanian?albaniaUI[lang][4]:ui[23],'sectionLabel'),artElement('p',data[2],'reputation'));
   if(region.id==='gora')reading.append(artElement('small',ui[18]));
   intro.append(reading,mottoLine(region,lang));
   const nav=artElement('div',null,'facetNav'), panel=artElement('section',null,'facetPanel');
@@ -62,12 +63,17 @@ function renderPortrait(region,lang){
       label(data[2]);para(ui[8]);
       if(meta.earlier)para(ui[22]+' · '+meta.earlier[lang]);
     }else if(facet===1){
-      label(themes[region.id][langColumn[lang]]);para(meta.traditions[lang]);
+      label(albanian?ui[21]:themes[region.id][langColumn[lang]]);para(meta.traditions[lang]);
       panel.append(sectionSources(meta.traditionSources,ui[13]));
     }else if(facet===2){
       if(region.id==='gora'){label(ui[2]);para(ui[19]);return;}
-      const quote=proverbContent(lang);label(ui[11]);const block=artElement('blockquote',quote.original);block.lang='sq';panel.append(block);
-      para(quote.translation);para(quote.note);panel.append(sectionSources(quote.sources,ui[13]));
+      const local=albanianSayings[region.id];
+      const quote=local?{original:local.original,translation:local.versions[langColumn[lang]-1],sources:[local.source]}:proverbContent(lang);
+      label(local?albaniaUI[lang][7]:albanian?albaniaUI[lang][8]:ui[11]);
+      const block=artElement('blockquote',quote.original);block.lang='sq';panel.append(block);
+      if(quote.translation!==quote.original)para(quote.translation);
+      if(quote.note)para(quote.note);
+      panel.append(sectionSources(quote.sources,ui[13]));
     }else if(facet===3){
       label(ui[10]);para(data[1]);panel.append(sectionSources(region.source,ui[13]));
     }else{
@@ -80,20 +86,26 @@ function renderPortrait(region,lang){
   });
   paint();host.replaceChildren(intro,nav,panel);
 }
-function renderComparison(lang){
+function renderComparison(lang,albanian){
+  const stamp=lang+'/'+albanian;
+  if(find('comparisonTable').dataset.view===stamp)return;
+  find('comparisonTable').dataset.view=stamp;
   const ui=portraitUI[lang],table=artElement('table'),head=table.createTHead().insertRow();
-  for(const name of [ui[15],ui[0],ui[9],ui[6]]){
+  const columns=albanian?[ui[15],albaniaUI[lang][4],ui[6]]:[ui[15],ui[0],ui[9],ui[6]];
+  for(const name of columns){
     const h=artElement('th',name);h.scope='col';head.append(h);
   }
   const body=table.createTBody();
-  Object.keys(themes).forEach(id=>{
-    const r=all.find(item=>item.id===id),data=r.text[lang],row=body.insertRow(),cell=row.insertCell();
+  const items=albanian?albaniaRegions:Object.keys(themes).map(id=>all.find(item=>item.id===id));
+  items.forEach(r=>{
+    const id=r.id,data=r.text[lang],row=body.insertRow(),cell=row.insertCell();
     const link=artElement('a',data[0]);link.href='?lang='+lang+'&region='+id+'#story';
-    link.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();group=0;selectRegion(id,true)};
-    cell.append(link);row.insertCell().textContent=data[2];row.insertCell().textContent=themes[id][langColumn[lang]];
-    const motto=row.insertCell(),original=artElement('span',themes[id][0]);original.lang='sq';motto.append(original);
+    link.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();group=albanian?1:0;selectRegion(id,true)};
+    cell.append(link);row.insertCell().textContent=data[2];
+    if(!albanian)row.insertCell().textContent=themes[id][langColumn[lang]];
+    const motto=row.insertCell(),original=artElement('span',albanian?r.originalMotto:themes[id][0]);original.lang='sq';motto.append(original);
     if(data[3].toLocaleLowerCase()!==original.textContent.toLocaleLowerCase())motto.append(artElement('small',data[3]));
   });
-  find('comparisonSource').textContent=ui[7];find('comparisonSummary').textContent=ui[14];find('comparisonNote').textContent=ui[17];
+  find('comparisonSource').textContent=albanian?albaniaUI[lang][3]:ui[7];find('comparisonSummary').textContent=albanian?albaniaUI[lang][5]:copy[lang][9]+' · '+ui[14];find('comparisonNote').textContent=albanian?albaniaUI[lang][6]:ui[17];
   find('comparisonTable').replaceChildren(table);find('navValues').textContent=ui[16];
 }

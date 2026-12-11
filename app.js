@@ -6,17 +6,23 @@ const copy = {
   tosk: ['Atlasi kulturor','Rreth atlasit','Një atlas kulturor ndërveprues','Peizazhe','kulturore shqiptare','Nga këngët e kreshnikëve të Rugovës te vallet e Pashkëve në Kalabri. Zbulo vendet ku përcillen rrëfimet, zejet dhe zakonet.','Shfleto hartën','Harta e krahinave','Gjej një krahinë','Kosova','Jashtë Kosovës','Të gjitha','Krahinat','Portret krahine','Tradita','Vlera · interpretimi ynë','Moto · e shkruar për atlasin','Burimet','Rreth hartës dhe teksteve','Çdo pikë shënon një vend që lidhet me traditën e përshkruar. Krahinat kulturore mund të mbivendosen dhe të shtrihen përtej kufijve shtetërorë. Burimet nën çdo portret dokumentojnë traditën. Prej saj kemi interpretuar një vlerë dhe kemi shkruar një moto. Tekstet shqip janë përshtatur në gegërisht dhe toskërisht.','Në krye','Fotografia','Rugovë, Kosovë']
 };
 const find = id => document.getElementById(id);
-const all = [...kosovoRegions,...outsideRegions];
-const groups = [kosovoRegions,outsideRegions,all];
+const all = [...kosovoRegions,...albaniaRegions,...outsideRegions];
+const groups = [kosovoRegions,albaniaRegions,outsideRegions,all];
+const groupKeys=['kosovo','albania','other','all'];
 const params = new URLSearchParams(location.search);
 let lang = Object.hasOwn(copy,params.get('lang')) ? params.get('lang') : 'da';
-let region = all.find(r=>r.id===params.get('region')) || all[0];
-let group = outsideRegions.includes(region) ? 1 : 0;
+const requestedRegion=all.find(r=>r.id===params.get('region'));
+let group=groupKeys.indexOf(params.get('country'));
+if(group<0 || (requestedRegion&&!groups[group].includes(requestedRegion))){
+  group=requestedRegion?groups.findIndex(items=>items.includes(requestedRegion)):0;
+}
+let region=requestedRegion || groups[group][0];
 const pin = '<svg aria-hidden="true" width="17" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></svg>';
 function updateURL(){
   if(location.protocol==='file:')return;
   const url = new URL(location.href);
   url.searchParams.set('lang',lang);url.searchParams.set('region',region.id);
+  url.searchParams.set('country',groupKeys[group]);
   history.replaceState(null,'',url);
 }
 function selectRegion(id,read){
@@ -26,6 +32,14 @@ function selectRegion(id,read){
 }
 function showRegions(){
   const data=region.text[lang], regions=groups[group], labels=copy[lang];
+  const isAlbania=group===1, country=albaniaUI[lang];
+  find('overline').textContent=isAlbania?country[3]:labels[2];
+  find('intro').textContent=isAlbania?country[9]:labels[5];
+  find('atlasTitle').textContent=isAlbania?country[2]:labels[8];
+  find('compareJump').textContent=isAlbania?country[11]:find('compareJump').dataset.kosovoLabel;
+  find('jumpAlbania').textContent=country[10];
+  find('jumpAlbania').hidden=isAlbania;
+  renderComparison(lang,isAlbania);
   find('regionList').replaceChildren(...regions.map(r=>{
     const b=document.createElement('button');b.className='region';b.setAttribute('aria-pressed',String(r.id===region.id));
     b.innerHTML='<span class="pin">'+pin+'</span><span></span><span class="go" aria-hidden="true">›</span>';
@@ -34,7 +48,8 @@ function showRegions(){
   find('count').textContent=regions.length;
   [...find('filters').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===group)));
   ['storyName','trad','value','motto'].forEach((key,i)=>find(key).textContent=data[i]);
-  find('storyKicker').textContent=labels[13]+' / '+labels[kosovoRegions.includes(region)?9:10];
+  const countryName=albaniaRegions.includes(region)?country[0]:kosovoRegions.includes(region)?labels[9]:labels[10];
+  find('storyKicker').textContent=labels[13]+' / '+countryName;
   find('sourceLinks').replaceChildren(...region.source.map(([title,url])=>{
     const a=document.createElement('a');a.textContent=title;a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;
   }));
@@ -58,16 +73,15 @@ function render(){
     tosk:['Qytete dhe krahina','Shiko 15 motot']
   };
   find('indexTitle').textContent=mapCopy[lang][0];
-  find('compareJump').textContent=mapCopy[lang][1];
-  find('filters').replaceChildren(...[9,10,11].map((index,i)=>{
-    const b=document.createElement('button');b.textContent=t[index];b.onclick=()=>{
+  find('compareJump').dataset.kosovoLabel=mapCopy[lang][1];
+  find('filters').replaceChildren(...[t[9],albaniaUI[lang][0],albaniaUI[lang][1],t[11]].map((name,i)=>{
+    const b=document.createElement('button');b.textContent=name;b.onclick=()=>{
       group=i;if(!groups[i].includes(region))region=groups[i][0];showRegions();updateURL();
     };return b;
   }));
   const credit=document.createElement('a');credit.href='https://commons.wikimedia.org/wiki/File:Rugova_mountains.jpg';credit.textContent='YllkaFetahaj · Rugova mountains';
   const lic=document.createElement('a');lic.href='https://creativecommons.org/licenses/by-sa/4.0/';lic.textContent='CC BY-SA 4.0';
   find('credits').replaceChildren(t[21]+' ('+({da:'beskåret',sv:'beskuret',en:'cropped',geg:'e preme',tosk:'e prerë'})[lang]+')'+' · ',credit,' · ',lic);
-  renderComparison(lang);
   renderValues(find('glossary'),lang);
   const methodNotes={
     da:'Novemberkortlægningen fra 8. og 19. november 2026 rummer både byer, dale og større kulturlandskaber. Et kortpunkt viser et sted, hvor man kan begynde at udforske området. Læs kilderne under Historie, Traditioner og Dialekt. Værdierne er kortlægningens bud på omdømme og kulturelle idealer, og de foreslåede mottoer er skrevet til atlasset. De gegiske og toskiske tekster er redaktionelle sprogversioner.',
@@ -83,4 +97,8 @@ find('language').onchange=e=>{lang=e.target.value==='sq'?find('dialect').value:e
 find('dialect').onchange=e=>{lang=e.target.value;render();updateURL()};
 find('navMethod').onclick=()=>find('method').open=true;
 find('compareJump').onclick=()=>find('comparison').open=true;
+find('jumpAlbania').onclick=e=>{
+  if(e.ctrlKey||e.shiftKey||e.metaKey||e.altKey)return;
+  e.preventDefault();group=1;selectRegion(albaniaRegions[0].id,false);find('atlas').scrollIntoView();
+};
 render();

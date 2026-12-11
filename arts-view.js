@@ -53,7 +53,7 @@ function downloadArchive(item,lang) {
   return action;
 }
 function renderArts(id, lang) {
-  const entries=regionalArts[id];
+  const entries=all.find(r=>r.id===id)?.art || regionalArts[id];
   const labels=artsLabels[lang];
   const shelf=document.getElementById('arts');
   const heading=artElement('h3',labels[0]);

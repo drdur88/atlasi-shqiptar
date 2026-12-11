@@ -135,7 +135,7 @@
       const previousFocus=document.activeElement?.dataset?.region;
       records=regions.filter(r=>Number.isFinite(r.lon)&&Number.isFinite(r.lat));
       const key=records.map(r=>r.id).sort().join("|");
-      const filtered=recordKey!==null && key!==recordKey;
+      const filtered=key!==recordKey;
       recordKey=key;
       active=id;callback=cb;language=ui[lang]?lang:"da";
       svg.setAttribute("aria-label",ui[language][0]);
