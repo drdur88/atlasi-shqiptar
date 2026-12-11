@@ -1,4 +1,4 @@
-// The Albanian motto and the five parallel topic descriptions come from the November mapping.
+// Place-specific themes and original Albanian mottos.
 const themes = {
   drenica: ['Liria mbi të gjitha','Modstandskamp og national identitet','Motstånd och nationell identitet','Resistance and national identity','Qëndresa dhe identiteti kombëtar','Qëndresa dhe identiteti kombëtar'],
   dukagjin: ['Besa dhe nderi','Oda, kanun og mundtlig fortælling','Oda, kanun och muntligt berättande','The oda, customary law and oral storytelling','Oda, kanuni dhe rrëfimi gojor','Oda, kanuni dhe rrëfimi gojor'],
@@ -17,11 +17,136 @@ const themes = {
   gora: ['Tradita na bashkon','Goranske bryllupper og familiebånd på tværs af grænser','Goranska bröllop och familjeband över gränser','Gorani weddings and cross-border family ties','Dasmat gorane e lidhjet familjare përtej kufijve','Dasmat gorane dhe lidhjet familjare përtej kufijve']
 };
 const portraitUI = {
-  da: ['Værdier','Traditioner','Ordsprog','Historie','Dialekt','Kulturel identitet','Foreslået motto på albansk','Novemberkortlægningen · 8. og 19. november 2026','Kortlægningen forbinder disse værdier med stedet. Der findes her ingen sammenlignende måling af, hvad beboerne selv vægter.','Tema i kortlægningen','Kildebelagt kulturhistorie','Et ordsprog om albansk gæstfrihed','Forbindelsen til stedet','Kilder','Sammenlign de 15 steder','Sted','Albanske værdibegreber','Tabellen gengiver novemberkortlægningens forslag. Et motto er en redaktionel formulering. Værdierne udtrykker en fortolkning af stedets omdømme.','Det albanske motto er skrevet til kortet. Goras goranske sprog og identitet beskrives under Dialekt og Kulturel identitet.','Gora har sin egen goranske fortælletradition. Kortlægningen indeholder endnu ingen kildebelagte lokale ordsprog.','Gå til regionsportrættet','Praksis og overlevering','Den tidligere læsning af traditionen','Forslag fra novemberkortlægningen'],
-  sv: ['Värden','Traditioner','Ordspråk','Historia','Dialekt','Kulturell identitet','Föreslaget motto på albanska','Kartläggningen · 8 och 19 november 2026','Kartläggningen knyter dessa värden till platsen. Här finns ingen jämförande undersökning av vad invånarna själva värdesätter.','Tema i kartläggningen','Källbelagd kulturhistoria','Ett ordspråk om albansk gästfrihet','Anknytningen till platsen','Källor','Jämför de 15 platserna','Plats','Albanska värdebegrepp','Tabellen återger kartläggningens förslag. Varje motto är redaktionellt formulerat. Värdena uttrycker en tolkning av platsens rykte.','Det albanska mottot skrevs för kartan. Goras goranska språk och identitet beskrivs under Dialekt och Kulturell identitet.','Gora har sin egen goranska berättartradition. Kartläggningen innehåller ännu inga källbelagda lokala ordspråk.','Öppna platsporträttet','Bruk och tradition','Den tidigare tolkningen av traditionen','Förslag från kartläggningen i november'],
-  en: ['Values','Traditions','Proverbs','History','Dialect','Cultural identity','Proposed motto in Albanian','Mapping of 8 and 19 November 2026','The mapping associates these values with the place. No comparative survey here establishes what residents themselves value.','Theme in the mapping','Documented cultural history','A proverb about Albanian hospitality','Connection to place','Sources','Compare the 15 places','Place','Albanian value terms','The table presents the November mapping. Each motto was written for the atlas. The values express an interpretation of the place’s reputation.','The Albanian motto was written for this map. The Dialect and Cultural identity sections describe the Gorani language and identity in Gora.','Gora has its own Gorani storytelling tradition. The mapping has yet to document a local proverb.','Open the place portrait','Practice and transmission','Earlier interpretation of the tradition','Proposed in the November mapping'],
-  geg: ['Vlerat','Traditat','Fjalët e urta','Historia','Dialekti','Identiteti kulturor','Moto e propozueme në shqip','Hartëzimi i 8 e 19 nandorit 2026','Hartëzimi i lidh këto vlera me vendin. Këtu s’ka ndonji studim krahasues për atë që çmojnë vetë banorët.','Tema e hartëzimit','Histori kulturore e dokumentueme','Nji fjalë e urtë për mikpritjen shqiptare','Lidhja me vendin','Burimet','Krahasoji 15 vendet','Vendi','Vlerat në shqip','Tabela paraqet propozimet e nandorit. Çdo moto asht shkrue për atlasin. Vlerat janë nji lexim i namit të vendit.','Motoja shqip asht shkrue për hartën. Te Dialekti e Identiteti kulturor përshkruhen e folmja dhe identiteti goran në Gorë.','Gora ka traditën e vet të rrëfimit goran. Hartëzimi ende s’ka dokumentue ndonji fjalë të urtë vendore.','Hape portretin e vendit','Zakonet dhe trashëgimia','Leximi i mëparshëm i traditës','Propozim prej hartëzimit të nandorit'],
-  tosk: ['Vlerat','Traditat','Fjalët e urta','Historia','Dialekti','Identiteti kulturor','Moto e propozuar në shqip','Hartëzimi i 8 dhe 19 nëntorit 2026','Hartëzimi i lidh këto vlera me vendin. Këtu nuk ka një studim krahasues për atë që vlerësojnë vetë banorët.','Tema e hartëzimit','Histori kulturore e dokumentuar','Një fjalë e urtë për mikpritjen shqiptare','Lidhja me vendin','Burimet','Krahaso 15 vendet','Vendi','Konceptet e vlerave në shqip','Tabela paraqet propozimet e nëntorit. Çdo moto është shkruar për atlasin. Vlerat janë një interpretim i reputacionit të vendit.','Motoja shqip u shkrua për hartën. Te Dialekti dhe Identiteti kulturor përshkruhen e folmja dhe identiteti goran në Gorë.','Gora ka traditën e vet gorane të rrëfimit. Hartëzimi ende nuk ka dokumentuar ndonjë fjalë të urtë vendore.','Hap portretin e vendit','Zakonet dhe trashëgimia','Leximi i mëparshëm i traditës','Propozim nga hartëzimi i nëntorit']
+  "da": [
+    "Værdier",
+    "Traditioner",
+    "Ordsprog",
+    "Historie",
+    "Dialekt",
+    "Kulturel identitet",
+    "Foreslået motto på albansk",
+    "Kulturhistoriske temaer",
+    "Værdierne er en redaktionel læsning af stedets kulturhistorie.",
+    "Kulturhistorisk tema",
+    "Kildebelagt kulturhistorie",
+    "Et ordsprog om albansk gæstfrihed",
+    "Forbindelsen til stedet",
+    "Kilder",
+    "Sammenlign de 15 steder",
+    "Sted",
+    "Albanske værdibegreber",
+    "Mottoerne er skrevet til atlasset. Hver række forbinder et sted med et tema i dets kulturhistorie.",
+    "Det albanske motto er skrevet til kortet. Goras goranske sprog og identitet beskrives under Dialekt og Kulturel identitet.",
+    "Gora har sin egen goranske fortælletradition.",
+    "Gå til regionsportrættet",
+    "Praksis og overlevering",
+    "Et andet blik på traditionen",
+    "Værdier · atlassets fortolkning"
+  ],
+  "sv": [
+    "Värden",
+    "Traditioner",
+    "Ordspråk",
+    "Historia",
+    "Dialekt",
+    "Kulturell identitet",
+    "Föreslaget motto på albanska",
+    "Kulturhistoriska teman",
+    "Värdena uttrycker en redaktionell tolkning av platsens kulturhistoria.",
+    "Kulturhistoriskt tema",
+    "Källbelagd kulturhistoria",
+    "Ett ordspråk om albansk gästfrihet",
+    "Anknytningen till platsen",
+    "Källor",
+    "Jämför de 15 platserna",
+    "Plats",
+    "Albanska värdebegrepp",
+    "Mottona skrevs för atlasen. Varje rad knyter en plats till ett tema i dess kulturhistoria.",
+    "Det albanska mottot skrevs för kartan. Goras goranska språk och identitet beskrivs under Dialekt och Kulturell identitet.",
+    "Gora har sin egen goranska berättartradition.",
+    "Öppna platsporträttet",
+    "Bruk och tradition",
+    "Ett annat perspektiv på traditionen",
+    "Värden · atlasens tolkning"
+  ],
+  "en": [
+    "Values",
+    "Traditions",
+    "Proverbs",
+    "History",
+    "Dialect",
+    "Cultural identity",
+    "Proposed motto in Albanian",
+    "Themes in cultural history",
+    "These values express an editorial reading of the cultural history of the place.",
+    "Theme in cultural history",
+    "Documented cultural history",
+    "A proverb about Albanian hospitality",
+    "Connection to place",
+    "Sources",
+    "Compare the 15 places",
+    "Place",
+    "Albanian value terms",
+    "The mottos were written for the atlas. Each row connects a place with a theme in its cultural history.",
+    "The Albanian motto was written for this map. The Dialect and Cultural identity sections describe the Gorani language and identity in Gora.",
+    "Gora has its own Gorani storytelling tradition.",
+    "Open the place portrait",
+    "Practice and transmission",
+    "Another reading of the tradition",
+    "Values · the atlas’s interpretation"
+  ],
+  "geg": [
+    "Vlerat",
+    "Traditat",
+    "Fjalët e urta",
+    "Historia",
+    "Dialekti",
+    "Identiteti kulturor",
+    "Moto e propozueme në shqip",
+    "Tema prej historisë kulturore",
+    "Këto vlera tregojnë si e lexon redaksia historinë kulturore të vendit.",
+    "Temë prej historisë kulturore",
+    "Histori kulturore e dokumentueme",
+    "Nji fjalë e urtë për mikpritjen shqiptare",
+    "Lidhja me vendin",
+    "Burimet",
+    "Krahasoji 15 vendet",
+    "Vendi",
+    "Vlerat në shqip",
+    "Motot janë shkrue për atlasin. Çdo rresht e lidh nji vend me nji temë prej historisë së tij kulturore.",
+    "Motoja shqip asht shkrue për hartën. Te Dialekti e Identiteti kulturor përshkruhen e folmja dhe identiteti goran në Gorë.",
+    "Gora ka traditën e vet të rrëfimit goran.",
+    "Hape portretin e vendit",
+    "Zakonet dhe trashëgimia",
+    "Nji lexim tjetër i traditës",
+    "Vlerat · leximi i atlasit"
+  ],
+  "tosk": [
+    "Vlerat",
+    "Traditat",
+    "Fjalët e urta",
+    "Historia",
+    "Dialekti",
+    "Identiteti kulturor",
+    "Moto e propozuar në shqip",
+    "Tema nga historia kulturore",
+    "Këto vlera shprehin leximin e redaksisë për historinë kulturore të vendit.",
+    "Temë nga historia kulturore",
+    "Histori kulturore e dokumentuar",
+    "Një fjalë e urtë për mikpritjen shqiptare",
+    "Lidhja me vendin",
+    "Burimet",
+    "Krahaso 15 vendet",
+    "Vendi",
+    "Konceptet e vlerave në shqip",
+    "Motot janë shkruar për atlasin. Çdo rresht lidh një vend me një temë nga historia e tij kulturore.",
+    "Motoja shqip u shkrua për hartën. Te Dialekti dhe Identiteti kulturor përshkruhen e folmja dhe identiteti goran në Gorë.",
+    "Gora ka traditën e saj të rrëfimit goran.",
+    "Hap portretin e vendit",
+    "Zakonet dhe trashëgimia",
+    "Një lexim tjetër i traditës",
+    "Vlerat · interpretimi i atlasit"
+  ]
 };
 const langColumn={da:1,sv:2,en:3,geg:4,tosk:5};
 let facet=3;
@@ -41,8 +166,8 @@ function mottoLine(region,lang){
   return block;
 }
 function renderPortrait(region,lang){
-  const albanian=!!region.originalMotto;
-  const host=find('facets'), meta=albanian?region:novemberNotes[region.id], ui=portraitUI[lang];
+  const chapterProfile=!!region.originalMotto;
+  const host=find('facets'), meta=chapterProfile?region:placeNotes[region.id], ui=portraitUI[lang];
   host.hidden=!meta;
   find('legacyStory').hidden=!!meta;
   find('legacySources').hidden=!!meta;
@@ -50,7 +175,7 @@ function renderPortrait(region,lang){
   const data=region.text[lang];
   const intro=artElement('div',null,'portraitLead');
   const reading=artElement('div');
-  reading.append(artElement('span',albanian?albaniaUI[lang][4]:ui[23],'sectionLabel'),artElement('p',data[2],'reputation'));
+  reading.append(artElement('span',chapterProfile?albaniaUI[lang][4]:ui[23],'sectionLabel'),artElement('p',data[2],'reputation'));
   if(region.id==='gora')reading.append(artElement('small',ui[18]));
   intro.append(reading,mottoLine(region,lang));
   const nav=artElement('div',null,'facetNav'), panel=artElement('section',null,'facetPanel');
@@ -63,13 +188,13 @@ function renderPortrait(region,lang){
       label(data[2]);para(ui[8]);
       if(meta.earlier)para(ui[22]+' · '+meta.earlier[lang]);
     }else if(facet===1){
-      label(albanian?ui[21]:themes[region.id][langColumn[lang]]);para(meta.traditions[lang]);
+      label(chapterProfile?ui[21]:themes[region.id][langColumn[lang]]);para(meta.traditions[lang]);
       panel.append(sectionSources(meta.traditionSources,ui[13]));
     }else if(facet===2){
       if(region.id==='gora'){label(ui[2]);para(ui[19]);return;}
-      const local=albanianSayings[region.id];
+      const local=montenegrinSayings[region.id]||albanianSayings[region.id];
       const quote=local?{original:local.original,translation:local.versions[langColumn[lang]-1],sources:[local.source]}:proverbContent(lang);
-      label(local?albaniaUI[lang][7]:albanian?albaniaUI[lang][8]:ui[11]);
+      label(local?albaniaUI[lang][7]:chapterProfile?albaniaUI[lang][8]:ui[11]);
       const block=artElement('blockquote',quote.original);block.lang='sq';panel.append(block);
       if(quote.translation!==quote.original)para(quote.translation);
       if(quote.note)para(quote.note);
@@ -86,26 +211,40 @@ function renderPortrait(region,lang){
   });
   paint();host.replaceChildren(intro,nav,panel);
 }
-function renderComparison(lang,albanian){
-  const stamp=lang+'/'+albanian;
-  if(find('comparisonTable').dataset.view===stamp)return;
-  find('comparisonTable').dataset.view=stamp;
-  const ui=portraitUI[lang],table=artElement('table'),head=table.createTHead().insertRow();
-  const columns=albanian?[ui[15],albaniaUI[lang][4],ui[6]]:[ui[15],ui[0],ui[9],ui[6]];
+function renderComparison(lang, chapter) {
+  const tableHost=find('comparisonTable');
+  const stamp=lang+'/'+chapter;
+  if(tableHost.dataset.view===stamp)return;
+  tableHost.dataset.view=stamp;
+  const ui=portraitUI[lang];
+  const isKosovo=chapter==='kosovo';
+  const items=isKosovo ? Object.keys(themes).map(id=>all.find(r=>r.id===id)) : groups[group];
+  const table=artElement('table');
+  const head=table.createTHead().insertRow();
+  const columns=[ui[15],ui[0],...(isKosovo?[ui[9]]:[]),ui[6]];
   for(const name of columns){
-    const h=artElement('th',name);h.scope='col';head.append(h);
+    const th=artElement('th',name);th.scope='col';head.append(th);
   }
   const body=table.createTBody();
-  const items=albanian?albaniaRegions:Object.keys(themes).map(id=>all.find(item=>item.id===id));
-  items.forEach(r=>{
-    const id=r.id,data=r.text[lang],row=body.insertRow(),cell=row.insertCell();
-    const link=artElement('a',data[0]);link.href='?lang='+lang+'&region='+id+'#story';
-    link.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();group=albanian?1:0;selectRegion(id,true)};
+  for(const place of items){
+    const data=place.text[lang], row=body.insertRow(), cell=row.insertCell();
+    const link=artElement('a',data[0]);
+    link.href='?lang='+lang+'&country='+chapter+'&region='+place.id+'#story';
+    link.onclick=e=>{
+      if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+      e.preventDefault();find('regionSearch').value='';selectRegion(place.id,true);
+    };
     cell.append(link);row.insertCell().textContent=data[2];
-    if(!albanian)row.insertCell().textContent=themes[id][langColumn[lang]];
-    const motto=row.insertCell(),original=artElement('span',albanian?r.originalMotto:themes[id][0]);original.lang='sq';motto.append(original);
-    if(data[3].toLocaleLowerCase()!==original.textContent.toLocaleLowerCase())motto.append(artElement('small',data[3]));
-  });
-  find('comparisonSource').textContent=albanian?albaniaUI[lang][3]:ui[7];find('comparisonSummary').textContent=albanian?albaniaUI[lang][5]:copy[lang][9]+' · '+ui[14];find('comparisonNote').textContent=albanian?albaniaUI[lang][6]:ui[17];
-  find('comparisonTable').replaceChildren(table);find('navValues').textContent=ui[16];
+    if(isKosovo)row.insertCell().textContent=themes[place.id][langColumn[lang]];
+    const original=place.originalMotto || themes[place.id]?.[0] || place.text.tosk[3];
+    const motto=row.insertCell(), quote=artElement('span',original);
+    quote.lang='sq';motto.append(quote);
+    if(data[3].toLocaleLowerCase()!==original.toLocaleLowerCase())motto.append(artElement('small',data[3]));
+  }
+  const name=groupNames()[group];
+  find('comparisonSource').textContent=ui[7];
+  find('comparisonSummary').textContent=name+' · '+(isKosovo?ui[14]:atlasTerms[lang].compare);
+  find('comparisonNote').textContent=ui[17];
+  tableHost.replaceChildren(table);
+  find('navValues').textContent=ui[16];
 }

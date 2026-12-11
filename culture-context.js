@@ -1,4 +1,4 @@
-const novemberNotes = {
+const placeNotes = {
   "drenica": {
     "dialect": {
       "da": "Albansken i Drenica hører til nordøstgegisk. Sprogforskere har undersøgt landsbyer som Turiçec hver for sig.",
